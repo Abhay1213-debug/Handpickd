@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Book a Farm Day</title>
+<meta name="claude:search" content="A Farm Day booking page for a farm-to-home grocery brand. Visitors choose a Sunday, a morning batch, how many adults and children are coming, enter their details and complete a demo checkout, then see a booking confirmation with calendar and share options. Clean step-by-step checkout with a sticky order summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="notice">Free cancellation until Friday 8 pm before your Farm Day. <a href="index.html#journal">Read families' Journal pages</a></div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="Handpickd Journal home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#0f7b3f"/><path d="M10 22c0-7 5-12 14-12-1 8-6 13-14 12z" fill="#ffc21a"/><path d="M10.5 22.5 19 14" stroke="#0a4527" stroke-width="2" stroke-linecap="round"/></svg>
+      <b>handpickd</b><span>Journal</span>
+    </a>
+    <nav aria-label="Journal sections">
+      <a href="index.html#journal">People's Journal</a><a href="index.html#stories">Stories</a><a href="index.html#farmers">Farmers</a><a href="index.html#farmdays">Farm Days</a><a href="index.html#season">In season</a>
+    </nav>
+  </div>
+</header>
+
+<main class="band" style="padding-top:28px">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">Journal</a> › <a href="index.html#farmdays">Farm Days</a> › Book</div>
+    <div class="head" style="margin-bottom:24px">
+      <div><h1 style="font-size:clamp(40px,5vw,60px)">Book a Farm Day</h1><p style="font-size:17px">Sunday mornings on the farms we buy from. 85% of your visit fee goes to the farmer and 15% to Handpickd as a booking fee. Handpickd plans the morning, and you take home what you pick.</p></div>
+      <div class="stats" style="gap:22px"><div><b style="color:var(--leaf);font-size:30px">2 hrs</b><span style="color:var(--muted)">per batch</span></div><div><b style="color:var(--leaf);font-size:30px">Free</b><span style="color:var(--muted)">under 5 years</span></div><div><b style="color:var(--leaf);font-size:30px">85%</b><span style="color:var(--muted)">visit fee to farmer</span></div></div>
+    </div>
+
+    <div class="bk">
+      <div id="steps">
+        <section class="stepbox on" data-step="1">
+          <div class="stephead"><span class="num">1</span><h2>Choose your Sunday</h2><div class="val"></div></div>
+          <div class="stepbody"><div class="opts" id="days"></div><div class="err" data-err="1" aria-live="polite"></div><button class="btn btn-dark next" data-next="1">Continue</button></div>
+        </section>
+        <section class="stepbox" data-step="2">
+          <div class="stephead"><span class="num">2</span><h2>Pick a batch</h2><div class="val"></div></div>
+          <div class="stepbody"><p style="color:var(--muted);margin:0 0 12px">Each batch is two hours with the farmer. Arrive 15 minutes early.</p><div class="opts" id="batches"></div><div class="err" data-err="2" aria-live="polite"></div><button class="btn btn-dark next" data-next="2">Continue</button></div>
+        </section>
+        <section class="stepbox" data-step="3">
+          <div class="stephead"><span class="num">3</span><h2>Who's coming</h2><div class="val"></div></div>
+          <div class="stepbody">
+            <div class="ctr"><div class="lbl"><b>Adults</b><small>13 years and above · ₹149 each</small></div><div class="pm"><button aria-label="Fewer adults" data-ct="adults" data-d="-1">−</button><output id="c-adults">2</output><button aria-label="More adults" data-ct="adults" data-d="1">+</button></div></div>
+            <div class="ctr"><div class="lbl"><b>Children</b><small>5 to 12 years · ₹99 each</small></div><div class="pm"><button aria-label="Fewer children" data-ct="kids" data-d="-1">−</button><output id="c-kids">1</output><button aria-label="More children" data-ct="kids" data-d="1">+</button></div></div>
+            <div class="ctr"><div class="lbl"><b>Little ones</b><small>Under 5 years · free</small></div><div class="pm"><button aria-label="Fewer little ones" data-ct="little" data-d="-1">−</button><output id="c-little">0</output><button aria-label="More little ones" data-ct="little" data-d="1">+</button></div></div>
+            <label class="check"><input type="checkbox" id="shuttle"><span><b>Society shuttle from your gate</b>, ₹99 per seat. Pick-ups from Green Valley, DLF Park Place, Nirvana Country and Sushant Lok, 75 minutes before your batch. Little ones ride free on a lap.</span></label>
+            <div class="err" data-err="3" aria-live="polite"></div><button class="btn btn-dark next" data-next="3">Continue</button>
+          </div>
+        </section>
+        <section class="stepbox" data-step="4">
+          <div class="stephead"><span class="num">4</span><h2>Your details</h2><div class="val"></div></div>
+          <div class="stepbody">
+            <div class="fields">
+              <div class="field"><label for="f-name">Full name</label><input id="f-name" autocomplete="name" placeholder="Shalini Kapoor"></div>
+              <div class="field"><label for="f-phone">Mobile number</label><input id="f-phone" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit number"></div>
+              <div class="field full"><label for="f-soc">Society</label><select id="f-soc"><option value="">Choose your society</option><option>Green Valley, Gurugram</option><option>DLF Park Place</option><option>Nirvana Country</option><option>Sushant Lok 1</option><option>DLF Phase 4</option><option>Other</option></select></div>
+              <div class="field full"><label for="f-notes">Anything the farmer should know? (optional)</label><textarea id="f-notes" rows="2" placeholder="Allergies, mobility needs, a birthday..."></textarea></div>
+            </div>
+            <p style="font-size:14px;color:var(--muted);margin:10px 0 0">We'll send the location pin and the farmer's number on WhatsApp on Saturday evening.</p>
+            <div class="err" data-err="4" aria-live="polite"></div><button class="btn btn-dark next" data-next="4">Continue to payment</button>
+          </div>
+        </section>
+        <section class="stepbox" data-step="5">
+          <div class="stephead"><span class="num">5</span><h2>Payment</h2><div class="val"></div></div>
+          <div class="stepbody">
+            <div class="paygrid" id="pays"></div>
+            <button class="btn btn-mango next" id="paybtn" style="font-size:18px;padding:14px 28px">Pay</button>
+            <p class="demo">Demo checkout for the concept prototype. No money is taken and no payment details are asked for.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sumcard" aria-label="Booking summary">
+        <img id="s-img" src="assets/carrots.jpg" alt="">
+        <div class="in">
+          <h3 id="s-title">Choose a Sunday</h3>
+          <div class="where" id="s-where">Farm Days near Gurugram</div>
+          <div id="s-rows"></div>
+          <p class="policy" id="s-policy">Free cancellation until Friday 8 pm before your Farm Day. 85% of the visit fee goes to the farmer; 15% is Handpickd’s booking fee.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="logo" href="index.html"><b style="color:#fff">handpickd</b><span style="color:#cfe0d4;border-color:#1d4a32">Journal</span></a><p style="margin-top:14px;max-width:34ch">Stories from the farms we buy from every night. Bought only after you order.</p></div>
+      <div><h4>Journal</h4><ul><li><a href="index.html#journal">People's Journal</a></li><li><a href="index.html#stories">Stories</a></li><li><a href="index.html#farmers">Farmers</a></li></ul></div>
+      <div><h4>Farm Days</h4><ul><li><a href="book.html">Book a Farm Day</a></li><li><a href="index.html#farmdays">How Farm Days work</a></li></ul></div>
+      <div><h4>Help</h4><ul><li>Questions about your booking? Message us on WhatsApp from the app, 7 am to 9 pm.</li></ul></div>
+    </div>
+    <div class="fine"><span>© 2026 Handpickd Journal</span><span>Concept prototype for Case Union 4.0. Names, figures and stories are illustrative. Demo checkout, no payment is taken.</span></div>
+  </div>
+</footer>
+
+<dialog class="done" id="done" aria-label="Booking confirmed"><div id="donebody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const u=n=>(window.ASSET&&window.ASSET[n])||'assets/'+n;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const PRICE={adults:149,kids:99,little:0},SHUTTLE=99,MAX=8;
+const FD=[
+ {id:'2026-12-13',dd:'13',mon:'Dec',long:'Sunday, 13 December 2026',title:'Carrot and radish pull',host:'Rajbir Singh',farm:'Rajbir Singh’s farm',place:'Sonipat, Haryana',img:'carrots.jpg',drive:'About 1 hr 15 min from Gurugram',meet:'Farm gate on Bahalgarh Road, 6 km from Sonipat',
+  slots:[{t:'7:00 to 9:00 am',s:'0700',e:'0900',left:4,of:10},{t:'9:30 to 11:30 am',s:'0930',e:'1130',left:0,of:10}]},
+ {id:'2026-12-20',dd:'20',mon:'Dec',long:'Sunday, 20 December 2026',title:'Morning milking and paneer making',host:'Lakshmi Devi',farm:'Lakshmi Devi’s dairy',place:'Manesar, Gurugram',img:'milking.jpg',drive:'About 35 min from Gurugram',meet:'Dairy gate, Kasan village, Manesar',
+  slots:[{t:'6:30 to 8:30 am',s:'0630',e:'0830',left:2,of:6},{t:'9:00 to 11:00 am',s:'0900',e:'1100',left:5,of:6}]},
+ {id:'2026-12-27',dd:'27',mon:'Dec',long:'Sunday, 27 December 2026',title:'Sarson and methi harvest',host:'Sunita',farm:'Sunita’s collective',place:'Palwal, Haryana',img:'women-baskets.jpg',drive:'About 1 hr from Gurugram',meet:'Collective shed, Aurangabad village, Palwal',
+  slots:[{t:'8:00 to 10:00 am',s:'0800',e:'1000',left:6,of:12},{t:'10:30 am to 12:30 pm',s:'1030',e:'1230',left:5,of:13}]},
+ {id:'2027-01-03',dd:'3',mon:'Jan',long:'Sunday, 3 January 2027',title:'Guava and amla picking',host:'Ramesh ji',farm:'Ramesh ji’s orchard',place:'Sohna, Gurugram',img:'farmer-under-tree.jpg',drive:'About 40 min from Gurugram',meet:'Orchard gate off Sohna Road, near Raisina',
+  slots:[{t:'7:30 to 9:30 am',s:'0730',e:'0930',left:9,of:12},{t:'10:00 am to 12:00 pm',s:'1000',e:'1200',left:12,of:12}]},
+ {id:'2027-01-10',dd:'10',mon:'Jan',long:'Sunday, 10 January 2027',title:'Gajar halwa morning',host:'Rajbir Singh',farm:'Rajbir Singh’s farm',place:'Sonipat, Haryana',img:'veg-board.jpg',drive:'About 1 hr 15 min from Gurugram',meet:'Farm gate on Bahalgarh Road, 6 km from Sonipat',
+  slots:[{t:'7:00 to 9:00 am',s:'0700',e:'0900',left:10,of:10},{t:'9:30 to 11:30 am',s:'0930',e:'1130',left:8,of:10}]}];
+const PAYS=[['upi','UPI','Google Pay, PhonePe, Paytm'],['card','Debit or credit card','Visa, Mastercard, RuPay'],['net','Netbanking','All major banks'],['farm','Pay at the farm','Cash or UPI to the farmer on the day']];
+
+const st={day:null,slot:null,adults:2,kids:1,little:0,shuttle:false,pay:'upi',step:1};
+const $=id=>document.getElementById(id);
+const boxes=[...document.querySelectorAll('.stepbox')];
+
+function leftOf(d){return d.slots.reduce((a,s)=>a+s.left,0);}
+function renderDays(){
+  $('days').innerHTML=FD.map(d=>{const l=leftOf(d);return `<button class="opt" data-day="${d.id}" aria-pressed="${st.day&&st.day.id===d.id}" ${l?'':'disabled'}>
+   <small>Sun · ${esc(d.dd)} ${esc(d.mon)}</small><b>${esc(d.title)}</b><small>${esc(d.farm)}, ${esc(d.place)}</small>
+   <span class="left">${l?l+' family slots left':'Full'}</span></button>`;}).join('');
+}
+function renderBatches(){
+  if(!st.day){$('batches').innerHTML='';return;}
+  $('batches').innerHTML=st.day.slots.map((s,i)=>`<button class="opt" data-slot="${i}" aria-pressed="${st.slot===i}" ${s.left?'':'disabled'}>
+   <b>${esc(s.t)}</b><small>With ${esc(st.day.host)}</small><span class="left" style="color:${s.left?'var(--tomato)':'var(--muted)'}">${s.left?s.left+' of '+s.of+' family slots left':'Full, try the other batch'}</span></button>`).join('');
+}
+function renderPays(){
+  $('pays').innerHTML=PAYS.map(p=>`<button class="opt" data-pay="${p[0]}" aria-pressed="${st.pay===p[0]}"><b style="font-size:18px">${esc(p[1])}</b><small>${esc(p[2])}</small></button>`).join('');
+  $('paybtn').textContent=st.pay==='farm'?'Confirm booking':'Pay '+inr(total().sum);
+}
+function total(){
+  const seats=st.adults+st.kids;
+  const visit=st.adults*PRICE.adults+st.kids*PRICE.kids;
+  const sh=st.shuttle?seats*SHUTTLE:0;
+  return {visit,sh,sum:visit+sh,people:st.adults+st.kids+st.little};
+}
+function peopleText(){
+  const a=[];if(st.adults)a.push(st.adults+' adult'+(st.adults>1?'s':''));if(st.kids)a.push(st.kids+' child'+(st.kids>1?'ren':''));if(st.little)a.push(st.little+' under 5');return a.join(', ');
+}
+function renderCounters(){
+  ['adults','kids','little'].forEach(k=>{$('c-'+k).textContent=st[k];});
+  const n=total().people;
+  document.querySelectorAll('[data-ct]').forEach(b=>{const k=b.dataset.ct,d=+b.dataset.d;b.disabled=d<0?(k==='adults'?st[k]<=1:st[k]<=0):n>=MAX;});
+}
+function renderSummary(){
+  const d=st.day,t=total();
+  $('s-img').src=u(d?d.img:'carrots.jpg');
+  $('s-title').textContent=d?d.title:'Choose a Sunday';
+  $('s-where').textContent=d?d.farm+', '+d.place:'Farm Days near Gurugram';
+  let r='';
+  if(d)r+=`<div class="srow"><span>${esc(d.long)}</span><span></span></div>`;
+  if(d&&st.slot!==null)r+=`<div class="srow muted"><span>Batch</span><span>${esc(d.slots[st.slot].t)}</span></div>`;
+  if(st.adults)r+=`<div class="srow"><span>${st.adults} × adult</span><span>${inr(st.adults*PRICE.adults)}</span></div>`;
+  if(st.kids)r+=`<div class="srow"><span>${st.kids} × child (5 to 12)</span><span>${inr(st.kids*PRICE.kids)}</span></div>`;
+  if(st.little)r+=`<div class="srow"><span>${st.little} × under 5</span><span>Free</span></div>`;
+  r+=`<div class="srow muted"><span>Visit fee: 85% to ${esc(d?d.host:'the farmer')}</span><span>${inr(t.visit-Math.round(t.visit*0.15))}</span></div>`;
+  r+=`<div class="srow muted"><span>Visit fee: 15% Handpickd booking fee</span><span>${inr(Math.round(t.visit*0.15))}</span></div>`;
+  if(st.shuttle)r+=`<div class="srow"><span>Society shuttle × ${st.adults+st.kids}</span><span>${inr(t.sh)}</span></div>`;
+  r+=`<div class="srow tot"><span>Total</span><span>${inr(t.sum)}</span></div>`;
+  $('s-rows').innerHTML=r;
+  if(st.step===5)renderPays();
+}
+function setVal(n,html){const v=boxes[n-1].querySelector('.val');v.innerHTML=html?`<span>${html}</span><button class="linkbtn" data-goto="${n}">Change</button>`:'';}
+function go(n){
+  st.step=n;
+  boxes.forEach((b,i)=>{b.classList.toggle('on',i+1===n);b.classList.toggle('done',i+1<n);if(i+1>=n)b.querySelector('.val').innerHTML='';});
+  if(n===2)renderBatches();
+  if(n===3)renderCounters();
+  if(n===5)renderPays();
+  boxes[n-1].scrollIntoView({behavior:'smooth',block:'start'});
+}
+function err(n,m){document.querySelector(`[data-err="${n}"]`).textContent=m||'';}
+function next(n){
+  if(n===1){if(!st.day)return err(1,'Pick a Sunday to continue.');err(1);setVal(1,esc(st.day.dd+' '+st.day.mon+' · '+st.day.title));go(2);}
+  else if(n===2){if(st.slot===null)return err(2,'Pick a batch to continue.');err(2);setVal(2,esc(st.day.slots[st.slot].t));go(3);}
+  else if(n===3){if(st.adults<1)return err(3,'At least one adult needs to come along.');err(3);setVal(3,esc(peopleText()+(st.shuttle?' · shuttle':'')));go(4);}
+  else if(n===4){
+    const nm=$('f-name').value.trim(),ph=$('f-phone').value.replace(/\D/g,''),sc=$('f-soc').value;
+    if(nm.length<2)return err(4,'Please add your name.');
+    if(!/^[6-9]\d{9}$/.test(ph))return err(4,'Please add a valid 10-digit mobile number.');
+    if(!sc)return err(4,'Please choose your society.');
+    err(4);st.name=nm;st.phone=ph;st.soc=sc;setVal(4,esc(nm+' · +91 '+ph.slice(0,5)+' '+ph.slice(5)));go(5);
+  }
+}
+document.addEventListener('click',e=>{
+  const dy=e.target.closest('[data-day]');if(dy){const d=FD.find(x=>x.id===dy.dataset.day);if(st.day!==d){st.day=d;st.slot=null;}err(1);renderDays();renderSummary();return;}
+  const sl=e.target.closest('[data-slot]');if(sl){st.slot=+sl.dataset.slot;err(2);renderBatches();renderSummary();return;}
+  const ct=e.target.closest('[data-ct]');if(ct){const k=ct.dataset.ct;st[k]=Math.max(0,st[k]+ +ct.dataset.d);renderCounters();renderSummary();return;}
+  const py=e.target.closest('[data-pay]');if(py){st.pay=py.dataset.pay;renderPays();return;}
+  const nx=e.target.closest('[data-next]');if(nx){next(+nx.dataset.next);return;}
+  const gt=e.target.closest('[data-goto]');if(gt){go(+gt.dataset.goto);return;}
+});
+$('shuttle').addEventListener('change',e=>{st.shuttle=e.target.checked;renderSummary();});
+
+/* demo checkout */
+let booking=null;
+$('paybtn').addEventListener('click',()=>{
+  const b=$('paybtn');if(b.disabled)return;b.disabled=true;
+  b.innerHTML=`<span class="spin"></span> ${st.pay==='farm'?'Confirming':'Processing payment'}`;
+  setTimeout(()=>{b.disabled=false;renderPays();confirmBooking();},1600);
+});
+function confirmBooking(){
+  const d=st.day,s=d.slots[st.slot],t=total();
+  s.left=Math.max(0,s.left-1);
+  const id='FD-'+d.id.slice(5).replace('-','')+'-'+String(Math.floor(1000+Math.random()*9000));
+  booking={id,d,s,t,people:peopleText(),pay:PAYS.find(p=>p[0]===st.pay)[1]};
+  $('donebody').innerHTML=`<div class="tick"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 21l7 7 15-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div class="in"><h2>Congratulations, your Farm Day is booked!</h2><p style="color:var(--muted);margin:0">See you on ${esc(d.long.split(',')[0])}, ${esc(d.dd)} ${esc(d.mon)}, ${esc(st.name.split(' ')[0])}.</p>
+   <div class="bid">Booking ID ${esc(id)}</div>
+   <dl><dt>Farm Day</dt><dd>${esc(d.title)}</dd><dt>Date</dt><dd>${esc(d.long)}</dd><dt>Batch</dt><dd>${esc(s.t)}</dd><dt>Where</dt><dd>${esc(d.farm)}, ${esc(d.place)}<br><span style="color:var(--muted)">${esc(d.meet)} · ${esc(d.drive)}</span></dd>
+   <dt>Who</dt><dd>${esc(booking.people)} (${t.people} ${t.people>1?'people':'person'})</dd>${st.shuttle?`<dt>Shuttle</dt><dd>From your society gate, 75 min before the batch</dd>`:''}
+   <dt>${st.pay==='farm'?'To pay':'Paid'}</dt><dd>${inr(t.sum)} ${st.pay==='farm'?'at the farm':'by '+esc(booking.pay)}</dd></dl>
+   <ul><li>Closed shoes and a cap. The fields can be muddy in the morning.</li><li>A cloth bag for what you pick.</li><li>We'll WhatsApp the location pin and ${esc(d.host)}'s number on Saturday evening.</li></ul>
+   <div class="acts"><button class="btn btn-mango" id="ics">Add to calendar</button><button class="btn btn-line" id="share">Share with your society group</button><a class="btn btn-dark" href="index.html#journal">Back to the Journal</a></div></div>`;
+  const dlg=$('done');if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+  confetti();
+  $('ics').addEventListener('click',addToCalendar);
+  $('share').addEventListener('click',shareIt);
+  renderDays();
+}
+function addToCalendar(){
+  const b=booking,ymd=b.d.id.replace(/-/g,'');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Handpickd//Farm Days//EN','BEGIN:VEVENT','UID:'+b.id+'@handpickd-journal','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',
+   'DTSTART;TZID=Asia/Kolkata:'+ymd+'T'+b.s.s+'00','DTEND;TZID=Asia/Kolkata:'+ymd+'T'+b.s.e+'00','SUMMARY:Handpickd Farm Day: '+b.d.title,
+   'LOCATION:'+b.d.meet.replace(/,/g,'\\,')+'\\, '+b.d.place.replace(/,/g,'\\,'),'DESCRIPTION:Booking '+b.id+'. '+b.people+'. Host: '+b.d.host+'.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='handpickd-farm-day-'+b.d.id+'.ics';document.body.appendChild(a);a.click();a.remove();
+  say('Calendar file downloaded');
+}
+function shareIt(){
+  const b=booking,txt=`We're going to a Handpickd Farm Day! 🌾 ${b.d.title} at ${b.d.farm}, ${b.d.place} on ${b.d.long}, ${b.s.t}. A few family slots are still open. Book in the Handpickd app.`;
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>say('Message copied. Paste it in your society group')).catch(()=>say('Message ready to share in your society group'));
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=document.createElement('div');c.className='confetti';const cols=['#ffc21a','#0f7b3f','#ef5230','#1f78d1','#c2185b'];
+  let h='';for(let i=0;i<70;i++){h+=`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${(Math.random()*0.6).toFixed(2)}s;animation-duration:${(1.8+Math.random()*1.4).toFixed(2)}s"></i>`;}
+  c.innerHTML=h;document.body.appendChild(c);setTimeout(()=>c.remove(),3800);
+}
+const toast=$('toast');let tt;
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600);}
+
+/* start: preselect the Sunday from the link, e.g. book.html?d=2026-12-13 */
+const want=new URLSearchParams(location.search).get('d');
+const pre=FD.find(d=>d.id===want&&leftOf(d));
+renderDays();
+if(pre){st.day=pre;renderDays();setVal(1,esc(pre.dd+' '+pre.mon+' · '+pre.title));st.step=2;boxes[0].classList.remove('on');boxes[0].classList.add('done');boxes[1].classList.add('on');renderBatches();}
+renderSummary();
+}
+</script>
+</body>
+</html>

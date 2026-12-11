@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Handpickd Journal</title>
+<meta name="claude:search" content="A farm-stories journal website for a farm-to-home grocery brand. It opens with the brand film, then a people's journal of family Farm Day entries, team stories from the farms, short product films for dairy, fruits and vegetables, farmer profiles, upcoming Farm Days to book and what is in season. Bright magazine-style layout with real farm photography.">
+<meta name="description" content="Stories from the farms Handpickd buys from every night, and from the families who visit them on Farm Days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<!-- VOICE everyday, warm: a farm-to-home brand's own magazine
+     IDEA a people's journal: the brand film first, then pages written by families after their Farm Day
+     PICTURE the brand film full width under the title, then the featured family entry on a mango-yellow panel
+     COLOUR white ground, leaf green leads, mango yellow supports, tomato red marks what matters
+     TYPE Baloo 2 + DM Sans
+     LAYOUT laptop: title row with stats, film beneath; phone: title, film, entries -->
+</head>
+<body>
+<div class="notice">Next Farm Day: Sunday 13 December, carrot and radish pull in Sonipat. <a href="book.html?d=2026-12-13">Book a slot</a></div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="Handpickd Journal home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#0f7b3f"/><path d="M10 22c0-7 5-12 14-12-1 8-6 13-14 12z" fill="#ffc21a"/><path d="M10.5 22.5 19 14" stroke="#0a4527" stroke-width="2" stroke-linecap="round"/></svg>
+      <b>handpickd</b><span>Journal</span>
+    </a>
+    <nav aria-label="Journal sections">
+      <a href="#journal">People's Journal</a><a href="#stories">Stories</a><a href="#films">Films</a><a href="#farmers">Farmers</a><a href="#farmdays">Farm Days</a><a href="#season">In season</a>
+    </nav>
+    <a class="btn btn-mango hdr-cta" href="book.html">Book a Farm Day</a>
+  </div>
+</header>
+
+<main>
+<section class="top" id="top" aria-label="The Handpickd film">
+  <div class="wrap">
+    <div class="tophead">
+      <div>
+        <h1>Handpickd Journal</h1>
+        <p>Stories from the farms we buy from every night, and from the families who visit them on Farm Days.</p>
+        <div class="acts"><button class="btn btn-mango" id="playfilm">▶ Play the film with sound</button><a class="btn btn-line" href="#journal">Read the Journal</a></div>
+      </div>
+      <div class="stats" aria-label="Journal in numbers">
+        <div><b>41</b><span>farms we buy from</span></div>
+        <div><b>612</b><span>families on Farm Days</span></div>
+        <div><b>86</b><span>societies sharing</span></div>
+      </div>
+    </div>
+    <div class="hero-film">
+      <video id="herofilm" src="assets/film-brand.mp4" poster="assets/mango-bags.jpg" autoplay muted loop playsinline preload="auto"></video>
+      <button class="snd" aria-pressed="false">Sound off</button>
+    </div>
+  </div>
+</section>
+
+<section class="band pj" id="journal">
+  <div class="wrap">
+    <div class="head"><div><h2>The People's Journal</h2><p>Pages written by families after their Farm Day, with photos from the Handpickd team. Newest first.</p></div><a class="btn btn-dark" href="book.html">Book your Farm Day</a></div>
+    <div id="featured"></div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<section class="band" id="stories" style="background:#f7faf7">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Latest from the farms</h2><p>Written by the Handpickd team: early-morning harvests, the farmers we buy from and every change of season.</p></div>
+      <div class="chips" role="group" aria-label="Filter stories" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band films" id="films">
+  <div class="wrap">
+    <div class="head"><div><h2>Fresh this week, on the app</h2><p>Short films from this week's farms. Everything you see here is bought only after you order, between 2 and 5 am.</p></div></div>
+    <div class="fgrid">
+      <article class="film">
+        <div class="v"><video src="assets/film-dairy.mp4" poster="assets/film-dairy-poster.jpg" muted loop playsinline preload="metadata"></video><button class="snd" aria-pressed="false">Sound off</button></div>
+        <div class="txt"><h3>Fresh dairy</h3><div class="items">Milk · Ghee · Paneer</div><a href="#basket">Order tonight, at your door by 7 am</a></div>
+      </article>
+      <article class="film">
+        <div class="v"><video src="assets/film-fruits.mp4" poster="assets/film-fruits-poster.jpg" muted loop playsinline preload="metadata"></video><button class="snd" aria-pressed="false">Sound off</button></div>
+        <div class="txt"><h3>Fresh fruits</h3><div class="items">Mango · Apple · Grapes · Berries</div><a href="#season">See what's in season</a></div>
+      </article>
+      <article class="film">
+        <div class="v"><video src="assets/film-vegetables.mp4" poster="assets/film-vegetables-poster.jpg" muted loop playsinline preload="metadata"></video><button class="snd" aria-pressed="false">Sound off</button></div>
+        <div class="txt"><h3>Fresh vegetables</h3><div class="items">Tomato · Carrot · Capsicum · Greens</div><a href="#farmers">Meet the growers</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="basket">
+  <div class="wrap">
+    <div class="head"><div><h2>How tonight's basket gets bought</h2><p>Nothing sits in a warehouse. We buy only what was ordered, overnight, and photograph every batch before it leaves.</p></div></div>
+    <div class="steps">
+      <div class="step"><div class="time">9:42 pm</div><h3>You order</h3><p>Orders close at 11 pm. The night's buying list goes to each farm by midnight.</p></div>
+      <div class="step"><div class="time">2–5 am</div><h3>We buy from farmers</h3><p>Only what was ordered. No warehouse, no shelf, no cold store.</p></div>
+      <div class="step"><div class="time">5:30 am</div><h3>Washed, sorted, photographed</h3><p>Every batch gets a photo and a number you can see in the app.</p></div>
+      <div class="step"><div class="time">7 am</div><h3>At your door</h3><p>Packed in paper, with a note on which farm it came from.</p></div>
+    </div>
+    <div class="batch">
+      <figure><img src="assets/tomato-harvest.jpg" alt="Tomatoes being picked into a crate"><figcaption>Batch B-1402 · Palwal · 3:18 am</figcaption></figure>
+      <figure><img src="assets/mk_983.jpg" alt="Tomatoes being sorted into trays"><figcaption>Sorted · 5:41 am</figcaption></figure>
+      <figure><img src="assets/mk_31155.jpg" alt="Delivery at a home door"><figcaption>Delivered · 6:52 am</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band farmers" id="farmers">
+  <div class="wrap">
+    <div class="head"><div><h2>The people who grow it</h2><p>We buy from 41 farms within 150 km of Gurugram. These four host Farm Days this winter.</p></div></div>
+    <div class="fmgrid">
+      <article class="fm"><img src="assets/farmer-orchard-walk.jpg" alt="Ramesh ji walking through his mango orchard"><div class="txt"><h3>Ramesh ji</h3><div class="where">Mango orchard, Sohna</div><q>I let them ripen on the tree, the old way. Then they taste like they should.</q><dl><dt>Grows</dt><dd>Dasheri, Langra, guava, amla</dd><dt>With us</dt><dd>Since 2024</dd></dl></div></article>
+      <article class="fm"><img src="assets/milking.jpg" alt="Morning milking by hand"><div class="txt"><h3>Lakshmi Devi</h3><div class="where">Family dairy, Manesar</div><q>Eleven cows, all with names. The milk leaves here by 5.</q><dl><dt>Makes</dt><dd>Milk, paneer, bilona ghee</dd><dt>With us</dt><dd>Since 2025</dd></dl></div></article>
+      <article class="fm"><img src="assets/carrots.jpg" alt="Carrots pulled fresh from the soil"><div class="txt"><h3>Rajbir Singh</h3><div class="where">Vegetable farm, Sonipat</div><q>Winter carrots need cold nights. That is where the red comes from.</q><dl><dt>Grows</dt><dd>Carrot, radish, peas, methi</dd><dt>With us</dt><dd>Since 2024</dd></dl></div></article>
+      <article class="fm"><img src="assets/women-baskets.jpg" alt="The harvest team carrying baskets across the field"><div class="txt"><h3>Sunita and team</h3><div class="where">Harvest collective, Palwal</div><q>We pick at night by torchlight so it reaches you before it gets hot.</q><dl><dt>Grows</dt><dd>Tomato, beans, sarson</dd><dt>With us</dt><dd>Since 2025</dd></dl></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="farmdays">
+  <div class="wrap fd">
+    <div class="pic"><img src="assets/mk_48169.jpg" alt="Two children walking through a field at sunrise"><div class="note"><b>How Farm Days work</b>Families pay ₹149 per adult and ₹99 per child (under 5 free): 85% goes to the farmer and 15% to Handpickd as a booking fee. Handpickd plans the morning, the farmer shows you around, and you take home what you pick.</div></div>
+    <div>
+      <h2>Book a Farm Day</h2>
+      <p style="color:var(--muted);margin-top:8px">Sunday mornings, 2 hours, small groups. Pick your Sunday and batch on the next page.</p>
+      <div class="slots" id="slots"></div>
+      <a class="linkbtn" href="book.html" style="display:inline-block;margin-top:12px">See all upcoming Farm Days</a>
+    </div>
+  </div>
+</section>
+
+<section class="band soc" id="societies">
+  <div class="wrap">
+    <div class="head"><div><div class="big-num">86 societies</div><p style="color:var(--ink);font-size:18px">shared a Journal page in their group this month. This is how the next society finds us.</p></div></div>
+    <div class="sgrid">
+      <div class="msg share"><img src="assets/mango-picker.jpg" alt=""><div class="who">Handpickd Journal</div>Myra's first Farm Day 🥭<br>Took Myra to the farm that grows our mangoes! She picked one herself 😄<div class="grp">Green Valley · Tower B · 214 members · ❤️😍🥭 38</div></div>
+      <div class="msg"><div class="who">Neha · Tower C</div><b>Where is this place??</b> Can we go next Sunday? 🥭<div class="grp">Green Valley · Tower B</div></div>
+      <div class="msg"><div class="who">Priya · B-1103</div>Count us in next time! 🙌<div class="grp">Green Valley · Tower B</div></div>
+      <div class="msg"><div class="who">Rohan · DLF Park Place T4</div>Kabir came third in the tomato race and wants a rematch. The chutney jar was empty by dinner.<div class="grp">Park Place Parents · 96 members</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="season">
+  <div class="wrap">
+    <div class="head"><div><h2>What's in season this December</h2><p>Picked at its peak, from the region it grows best in.</p></div></div>
+    <div class="sz" id="sz"></div>
+  </div>
+</section>
+
+<section class="band letter" id="letter">
+  <div class="wrap lt">
+    <div><h2>The Sunday Letter</h2><p>One farm story, one recipe from the farmer's kitchen and next week's Farm Days. In your inbox every Sunday at 7 am.</p></div>
+    <div>
+      <form class="sub" id="subf"><label for="em" style="position:absolute;left:-9999px">Email address</label><input id="em" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn btn-mango" type="submit">Subscribe</button></form>
+      <div class="thanks" id="thanks" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="logo" href="index.html"><b style="color:#fff">handpickd</b><span style="color:#cfe0d4;border-color:#1d4a32">Journal</span></a><p style="margin-top:14px;max-width:34ch">Stories from the farms we buy from every night. Bought only after you order.</p></div>
+      <div><h4>Journal</h4><ul><li><a href="#journal">People's Journal</a></li><li><a href="#stories">Stories</a></li><li><a href="#farmers">Farmers</a></li><li><a href="#season">In season</a></li></ul></div>
+      <div><h4>Farm Days</h4><ul><li><a href="book.html">Book a Farm Day</a></li><li><a href="#farmdays">How Farm Days work</a></li><li><a href="#basket">How we buy</a></li><li><a href="#films">This week's films</a></li></ul></div>
+      <div><h4>Write for the Journal</h4><ul><li>Went to a Farm Day? Add your page in the app under Profile, then Journal.</li></ul></div>
+    </div>
+    <div class="fine"><span>© 2026 Handpickd Journal</span><span>Concept prototype for Case Union 4.0. Names, figures and stories are illustrative.</span></div>
+  </div>
+</footer>
+
+<dialog id="reader" aria-label="Journal page">
+  <div class="rd-top"><b style="font-family:'Baloo 2',sans-serif;color:var(--leaf);font-size:20px">handpickd Journal</b><button id="close">Close</button></div>
+  <div id="rdbody"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const u=n=>(window.ASSET&&window.ASSET[n])||'assets/'+n;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>n.toLocaleString('en-IN');
+const TAG={'Farm Days':'t-farmdays','Dairy':'t-dairy','Fruits':'t-fruits','Vegetables':'t-vegetables','Farmers':'t-farmers','Seasons':'t-seasons'};
+
+/* Pages written by families after a Farm Day */
+const people=[
+ {id:'myra',feat:1,author:'Shalini Kapoor',rel:'Myra’s mum',soc:'Green Valley, Tower B',col:'#ef5230',day:'Sunday, 7 June 2026',farm:'Ramesh ji’s mango orchard, Sohna',img:'orchard.jpg',
+  title:'Myra picks her first mango',dek:'Until this Sunday, my six-year-old was sure mangoes came from the app. Then Ramesh ji handed her the bamboo picker.',likes:1024,nc:47,
+  host:{img:'avatar-ramesh.jpg',name:'Ramesh ji',role:'Mango farmer · Farm Day host',line:'Lets his mangoes ripen on the tree, the old way. Handpickd buys from him.'},
+  body:['Myra is six, and until this Sunday she was sure mangoes came from the app. “You ordered them, Mumma,” she told me in the car, very sure of herself.','By 7:30 the dew was still on the grass at Ramesh ji’s orchard off Sohna Road. He walked all 22 families down the red-soil rows and showed us the paper bags tied over each fruit. They keep the birds and the sun off while the mango finishes ripening on the branch. I had no idea most market mangoes are picked green and ripened in a box.','Then he gave Myra the long bamboo picker with the net at the end. It took her three tries. When the mango dropped into the net she shouted loud enough for the next row to hear, and Ramesh ji cut it open for her right there. She has told everyone in Tower B about it since.'],
+  quote:['If you pick it before it is ready, it will turn yellow but it will never be sweet. The tree knows.','Ramesh ji, mango farmer, Sohna'],
+  gallery:['mango-bags.jpg','mango-picker.jpg','farmer-under-tree.jpg'],
+  after:'We paid Ramesh ji ₹248 for the two of us and came home with 2 kg of Dasheri we had picked ourselves. The Handpickd team took the photos. I just wrote down what happened.',
+  comments:[['Aarti · Tower A','So sweet, Myra! 🥭'],['Sana','My nani says the same about mangoes!'],['Pooja','This generation needs to see this'],['Neha · Tower C','Where is this place?? Can we go next Sunday? 🥭']]},
+ {id:'ira',author:'Neha Sharma',rel:'Ira’s mum',soc:'Green Valley, Tower C',col:'#1f78d1',day:'Sunday, 6 December 2026',farm:'Lakshmi Devi’s dairy, Manesar',img:'mk_44923.jpg',
+  title:'Ira named the calf before she would touch it',dek:'I was the one who asked “Where is this place??” under Myra’s page in June. We finally went.',likes:214,nc:18,
+  body:['Ira is seven and has never been closer to a cow than the one that wanders past our society gate. She refused to go near any of them until Lakshmi Devi introduced each one by name. The youngest calf did not have one yet, so Ira named her Malai.','Lakshmi Devi showed the children how to milk by hand. Ira managed four squirts into the steel bucket and then announced she was a farmer now.','After that we watched the morning’s milk turn into paneer: heated, a little lime juice, pressed in muslin. We ate it warm with salt and pepper, standing in the shed. I have bought paneer every week for ten years and never once thought about where it starts.'],
+  gallery:['milking.jpg','paneer.jpg','milk-pour.jpg'],
+  comments:[['Shalini · Tower B','Malai is the best name! Myra wants to meet her.'],['Priya · B-1103','Booking the 20th right now.'],['Lakshmi Devi · host','Malai is doing well. Come back and see her grow.']]},
+ {id:'kabir',author:'Rohan Mehta',rel:'Dad of Kabir (9) and Anaya (5)',soc:'DLF Park Place, Tower 4',col:'#b77a00',day:'Sunday, 29 November 2026',farm:'Sunita’s collective, Palwal',img:'tomato-harvest.jpg',
+  title:'Third place in the tomato race',dek:'38 families, one field and a twenty-minute race. Kabir is still upset about third place.',likes:176,nc:12,
+  body:['Sunita and the women of the Palwal collective had set out small crates for the children. Twenty minutes, only the red ones, gently. Kabir took it very seriously. Anaya ate more than she picked.','The winners picked 6.4 kg. Kabir got 5.1 and has asked for a rematch. Meanwhile Sunita’s mother-in-law cooked tamatar chutney on a chulha at the edge of the field with what we brought back.','Every family left with a jar. Ours was finished by dinner. I would happily pay for the chutney alone.'],
+  gallery:['women-baskets.jpg','mk_983.jpg','veg-board.jpg'],
+  comments:[['Zoya · Sushant Lok','We need that chutney recipe.'],['Sunita · host','Rematch on 27 December, Kabir. Sarson this time.'],['Arjun · Park Place T2','How do we book?']]},
+ {id:'zoya',author:'Zoya Khan',rel:'Age 15, came with her nani',soc:'Sushant Lok 1',col:'#c2185b',day:'Sunday, 22 November 2026',farm:'Rajbir Singh’s farm, Sonipat',img:'carrots.jpg',
+  title:'Nani pulled carrots faster than any of us',dek:'My nani grew up on a farm near Karnal. I had never seen her this happy.',likes:302,nc:26,
+  body:['I only came because Nani asked me to. She grew up on a farm near Karnal and talks about it all the time, and honestly I usually stop listening.','At Rajbir Singh’s farm she took off her chappals, walked straight into the carrot rows and pulled them out faster than anyone, including Rajbir ji’s son. She showed me how to twist and lift so the carrot does not snap.','On the drive back she told me stories I had never heard: the buffalo she raised, the year the canal flooded. I recorded them on my phone. Best Sunday this year.'],
+  gallery:['veg-board.jpg','mk_6213.jpg'],
+  comments:[['Ritu · Nirvana Country','This made me cry a little.'],['Rajbir Singh · host','Nani ji is welcome any time. She is faster than my son!'],['Kavya','Showing this to my dadi.']]},
+ {id:'aarav',author:'Ritu Iyer',rel:'Aarav’s mum',soc:'Nirvana Country',col:'#0f7b3f',day:'Sunday, 15 November 2026',farm:'Ramesh ji’s orchard, Sohna',img:'mk_48169.jpg',
+  title:'Aarav climbed his first tree (with permission)',dek:'Guava season at the same orchard Myra visited in June. Aarav brought home eleven guavas and a scraped knee.',likes:158,nc:9,
+  body:['In winter Ramesh ji’s orchard is all about guava and amla. He let the older children climb the low guava trees while he held the ladder and told them which fruit to leave for the parrots.','Aarav is ten and has only ever climbed the jungle gym in our society. He came down with eleven guavas, a scraped knee and the biggest smile I have seen on him all year.','Ramesh ji cut a guava, sprinkled salt and red chilli on it and handed it around. Aarav has asked for it that way every day since.'],
+  gallery:['farmer-under-tree.jpg','farmer-orchard-walk.jpg'],
+  comments:[['Shalini · Green Valley','Same orchard! Ramesh ji is the best.'],['Ramesh ji · host','Aarav is welcome back for mango season.']]},
+ {id:'bhatia',author:'Sunil and Kamla Bhatia',rel:'Married 40 years',soc:'DLF Phase 4',col:'#13251a',day:'Sunday, 14 June 2026',farm:'Ramesh ji’s mango orchard, Sohna',img:'mango-hanging.jpg',
+  title:'Our 40th anniversary, under a mango tree',dek:'Our children booked it as a surprise. We thought we were going to a resort brunch.',likes:512,nc:33,
+  body:['Our son told us to wear comfortable shoes and not ask questions. We thought it was a resort brunch. It was Ramesh ji’s orchard at seven in the morning.','Sunil grew up in Saharanpur with mango trees in the courtyard. He had not climbed a ladder in thirty years and went straight up one.','Ramesh ji’s wife made aam panna for everyone and our grandchildren cut a cake shaped like a mango. Forty years, and the best anniversary was the simplest one.'],
+  gallery:['mango-cut.jpg','mango-bags.jpg'],
+  comments:[['Shalini · Green Valley','Happy anniversary! We were there the week before.'],['Ramesh ji · host','Come every June. The Langra will be ready.'],['Neha','Goals.']]}
+];
+
+/* Stories written by the Handpickd team */
+const stories=[
+ {id:'carrots',cat:'Vegetables',tags:['Seasons','Farmers'],img:'carrots.jpg',title:'Why the carrots are this red in December',dek:'Desi carrots from Rajbir Singh’s fields in Sonipat come out of the ground at 3 am and are in Gurugram kitchens by breakfast.',date:'9 Dec 2026',read:'4 min',by:'Kabir Sethi',likes:312,
+  body:['The deep red desi carrot only grows well when the nights in Haryana drop below 10°C. That is why it disappears by March and why gajar ka halwa tastes the way it does in January.','Rajbir Singh pulls carrots by hand on the nights we have orders, washes the soil off in the tubewell channel and bunches them with the leaves on. The leaves tell you how fresh they are: limp leaves mean a carrot that has waited.','This week’s batch was photographed at 4:12 am. You can find the photo under your order in the app.']},
+ {id:'grapes',cat:'Fruits',tags:['Seasons'],img:'grapes.jpg',title:'First grapes of the season, cut the same night',dek:'The early harvest from Nashik is in. Here is how they reach you in under 20 hours.',date:'10 Dec 2026',read:'3 min',by:'Meher Kaur',likes:167,
+  body:['Grapes are one of the few things we do not buy within 150 km. Nashik’s first bunches are cut at night, packed in the vineyard and put on the evening train to Delhi.','They are sweeter in February. For now they are crisp and slightly tart, which is how a lot of our customers like them.']},
+ {id:'milk',cat:'Dairy',tags:['Farmers'],img:'milking.jpg',title:'4:10 am at Lakshmi Devi’s dairy',dek:'Eleven cows, two pairs of hands and a steel can that reaches you before your morning chai.',date:'6 Dec 2026',read:'5 min',by:'Ananya Mehra',likes:286,
+  body:['Lakshmi Devi starts milking at ten past four. Her son Deepak takes the second row. Every cow has a name, and Gauri, the oldest, insists on going first.','The milk is cooled to 4°C within an hour and leaves the farm by 5. It is not homogenised, so you will see a layer of cream on top when you boil it. That is how milk used to look.','What does not go out as milk becomes paneer and ghee the same morning.']},
+ {id:'paneer',cat:'Dairy',tags:[],img:'paneer.jpg',title:'The paneer that was milk at sunrise',dek:'Why our paneer is soft enough to cut with a spoon, and why it only keeps for three days.',date:'3 Dec 2026',read:'3 min',by:'Kabir Sethi',likes:198,
+  body:['Lakshmi Devi sets paneer from the morning’s milk with a little lime juice, presses it in muslin for forty minutes and cuts it into 200 g blocks before seven.','There are no stabilisers, which is why it is soft and why it lasts three days in your fridge instead of three weeks. Keep it in water and change the water every day.']},
+ {id:'tomato',cat:'Farm Days',tags:['Vegetables'],img:'women-baskets.jpg',title:'38 families, one tomato field in Palwal',dek:'Our last Farm Day of November ended with a tomato-picking race and chutney made on a chulha.',date:'1 Dec 2026',read:'4 min',by:'Meher Kaur',likes:441,
+  body:['Sunita’s collective farms eight acres outside Palwal. On Sunday 29 November they hosted the biggest Farm Day we have run so far.','The children were given small crates and twenty minutes. The winners picked 6.4 kg. Sunita’s mother-in-law made tamatar chutney on the chulha with what they brought back, and every family left with a jar.']},
+ {id:'sitaphal',cat:'Seasons',tags:['Fruits'],img:'sitaphal-hands.jpg',title:'Goodbye, sitaphal. See you in September.',dek:'The custard apple season ended last week. A thank you to the growers in Rajasthan and a note on what replaces it.',date:'26 Nov 2026',read:'2 min',by:'Ananya Mehra',likes:204,
+  body:['Sitaphal has the shortest season of anything we sell: ten weeks if the monsoon is kind. This year we bought 18 tonnes from 9 farms around Bhilwara.','Its place in your basket goes to Nagpur oranges and the first Mahabaleshwar strawberries.']},
+ {id:'ghee',cat:'Dairy',tags:['Farmers'],img:'ghee.jpg',title:'Slow ghee, made the bilona way',dek:'Curd, churned by hand, butter simmered for two hours. Why it costs more and why it smells like home.',date:'21 Nov 2026',read:'4 min',by:'Kabir Sethi',likes:356,
+  body:['Bilona ghee starts as curd, not cream. Lakshmi Devi churns the curd with a wooden madhani to get makkhan, then simmers it slowly until the solids turn golden.','It takes about 28 litres of milk to make one litre. That is the honest reason for the price.']},
+ {id:'beans',cat:'Farmers',tags:['Vegetables'],img:'women-sorting.jpg',title:'The women who sort your beans',dek:'Before anything is photographed and packed, it passes through these hands.',date:'14 Nov 2026',read:'5 min',by:'Meher Kaur',likes:389,
+  body:['Every morning from 4:30, six women from the Palwal collective sort the night’s harvest. Beans that snap cleanly go in. Anything limp or marked goes to the farm’s own kitchen or to the cows.','They are paid per shift, not per kilo, so nobody is rushed. It is the reason your beans all look the same.']}
+];
+
+/* People's Journal */
+const ini=n=>n.split(' ').filter(w=>w!=='and').slice(0,2).map(w=>w[0]).join('');
+const f=people[0];
+document.getElementById('featured').innerHTML=`<button class="feat" data-open="${f.id}"><div class="ph"><img src="${u(f.img)}" alt="Rows of mango trees on red soil at Ramesh ji's orchard"></div>
+ <div class="txt"><span class="sunday">Farm Day · ${esc(f.day)}</span><h3>${esc(f.title)}</h3><p class="dek">${esc(f.dek)}</p>
+ <div class="who" style="margin:6px 0 18px"><span class="av" style="background:${f.col}">${esc(ini(f.author))}</span><div><b>${esc(f.author)}, ${esc(f.rel)}</b><small>${esc(f.soc)} · ♥ ${inr(f.likes)} · ${f.nc} comments</small></div></div>
+ <span class="btn btn-dark" style="align-self:flex-start">Read Shalini's page</span></div></button>`;
+document.getElementById('pgrid').innerHTML=people.slice(1).map(p=>`<button class="entry" data-open="${p.id}">
+ <div class="who"><span class="av" style="background:${p.col}">${esc(ini(p.author))}</span><div><b>${esc(p.author)}</b><small>${esc(p.rel)} · ${esc(p.soc)}</small></div></div>
+ <div class="pic"><img src="${u(p.img)}" alt=""></div>
+ <div class="bd"><span class="sunday" style="align-self:flex-start">${esc(p.day)}</span><h3>${esc(p.title)}</h3><p>${esc(p.dek)}</p>
+ <div class="foot"><span>${esc(p.farm)}</span><span style="white-space:nowrap">♥ ${inr(p.likes)} · ${p.nc} 💬</span></div></div></button>`).join('')+
+ `<div class="write"><h3>Went to a Farm Day?</h3><p>Add your page to the Journal from the Handpickd app. We print our favourite page every month and send it to the farmer who hosted you.</p><button class="btn btn-dark" style="align-self:flex-start" data-toast="Opening Journal in the Handpickd app">Write your page</button></div>`;
+
+/* Team stories */
+const cats=['All','Farm Days','Farmers','Dairy','Fruits','Vegetables','Seasons'];
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+let cur='All';
+chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==='All'}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+function render(){
+  const list=stories.filter(s=>cur==='All'||s.cat===cur||s.tags.includes(cur));
+  grid.innerHTML=list.length?list.map((s,i)=>`<button class="card${i===0?' big':''}" data-open="${s.id}">
+    <div class="ph"><img src="${u(s.img)}" alt=""></div>
+    <div><span class="tag ${TAG[s.cat]}">${esc(s.cat)}</span><h3>${esc(s.title)}</h3><p>${esc(s.dek)}</p><div class="meta">${esc(s.date)} · ${esc(s.read)} read · ♥ ${inr(s.likes)}</div></div></button>`).join(''):'<p class="empty">No stories here yet.</p>';
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cur=b.dataset.c;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
+render();
+
+/* Upcoming Farm Days (same list as book.html) */
+const slots=[
+ {id:'2026-12-13',d:'13',farm:'Carrot and radish pull',where:'Rajbir Singh’s farm, Sonipat',left:4,of:20},
+ {id:'2026-12-20',d:'20',farm:'Morning milking and paneer making',where:'Lakshmi Devi’s dairy, Manesar',left:7,of:12},
+ {id:'2026-12-27',d:'27',farm:'Sarson and methi harvest',where:'Sunita’s collective, Palwal',left:11,of:25}];
+document.getElementById('slots').innerHTML=slots.map(s=>`<div class="slot"><div class="date"><b>${s.d}</b><span>Dec · Sun</span></div>
+ <div><h3>${esc(s.farm)}</h3><div class="sub">${esc(s.where)} · two batches, 7 am and 9:30 am · ₹149 per adult (85% to the farmer, 15% Handpickd booking fee)</div>
+ <div class="meter"><i style="width:${Math.round((s.of-s.left)/s.of*100)}%"></i></div><div class="left">${s.left} of ${s.of} family slots left</div></div>
+ <a class="btn btn-dark" href="book.html?d=${s.id}">Book</a></div>`).join('');
+
+const sz=[['Desi carrot','Sonipat, Haryana','Peak Dec to Feb','#ffe0cc'],['Green peas','Hapur, UP','Peak Dec to Jan','#dff3d2'],['Nagpur orange','Nagpur, Maharashtra','Peak Dec to Feb','#ffe3b3'],['Strawberry','Mahabaleshwar','Starts mid Dec','#ffd6de'],['Guava','Sohna, Haryana','Peak Nov to Jan','#e2f2c8'],['Sarson saag','Palwal, Haryana','Peak Dec to Jan','#e6f0b9'],['Methi','Sonipat, Haryana','Peak Nov to Feb','#d8efd9'],['Amla','Sohna, Haryana','Peak Nov to Jan','#e4f1cf'],['Gobhi','Panipat, Haryana','Peak Dec to Feb','#f2efe2'],['Fresh paneer','Manesar dairy','All year, made daily','#fff3cc']];
+document.getElementById('sz').innerHTML=sz.map(x=>`<div style="background:${x[3]}"><b>${esc(x[0])}</b><span>${esc(x[1])}</span><small>${esc(x[2])}</small></div>`).join('');
+
+/* Reader */
+const dlg=document.getElementById('reader'),rb=document.getElementById('rdbody');
+function openPage(id){
+  const p=people.find(x=>x.id===id),s=p||stories.find(x=>x.id===id);if(!s)return;
+  let liked=false;
+  const by=p?`<div class="who" style="margin:16px 0 4px"><span class="av" style="background:${p.col}">${esc(ini(p.author))}</span><div><b>Written by ${esc(p.author)}, ${esc(p.rel)}</b><small>${esc(p.soc)} · Photos by the Handpickd Farm Day team</small></div></div><div style="margin:10px 0 0"><span class="sunday">Farm Day · ${esc(p.day)} · ${esc(p.farm)}</span></div>`
+    :`<div class="byline" style="color:var(--muted)">Words by ${esc(s.by)} · Photos by the Handpickd team · ${esc(s.date)} · ${esc(s.read)} read</div>`;
+  rb.innerHTML=`<img class="rd-hero" src="${u(s.img)}" alt=""><div class="rd">${p?'<span class="tag t-farmdays">People’s Journal</span>':`<span class="tag ${TAG[s.cat]}">${esc(s.cat)}</span>`}<h1>${esc(s.title)}</h1><p class="dek">${esc(s.dek)}</p>${by}
+   ${s.host?`<div class="host"><img src="${u(s.host.img)}" alt=""><div><b style="font:700 22px 'Baloo 2',sans-serif">${esc(s.host.name)}</b><div style="color:var(--leaf);font-weight:700;font-size:14px">${esc(s.host.role)}</div><div style="font-size:15px">${esc(s.host.line)}</div></div></div>`:'<div style="height:18px"></div>'}
+   <div class="body">${s.body.map((t,i)=>`<p>${esc(t)}</p>${i===1&&s.quote?`<blockquote>${esc(s.quote[0])}<cite>${esc(s.quote[1])}</cite></blockquote>`:''}`).join('')}</div>
+   ${s.gallery?`<div class="gal">${s.gallery.map(g=>`<img src="${u(g)}" alt="">`).join('')}</div>`:''}
+   ${s.after?`<div class="body"><p>${esc(s.after)}</p></div>`:''}
+   <div class="react"><button class="like" aria-pressed="false" id="lk">♥ ${inr(s.likes)}</button><button class="btn btn-line" data-toast="Link copied. Paste it in your society group">Share to your society group</button><a class="btn btn-dark" href="book.html">Book a Farm Day</a></div>
+   ${s.comments?`<h3 style="margin-top:20px">${s.comments.length} of ${s.nc} comments</h3>`+s.comments.map(c=>`<div class="cm"><b>${esc(c[0])}</b>${esc(c[1])}</div>`).join(''):''}</div>`;
+  rb.querySelector('#lk').addEventListener('click',e=>{liked=!liked;e.currentTarget.setAttribute('aria-pressed',liked);e.currentTarget.textContent='♥ '+inr(s.likes+(liked?1:0));});
+  if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+  dlg.scrollTop=0;
+}
+function closePage(){if(dlg.open)dlg.close();}
+document.getElementById('close').addEventListener('click',closePage);
+dlg.addEventListener('click',e=>{if(e.target===dlg)closePage();});
+
+const toast=document.getElementById('toast');let tt;
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600);}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');if(o){openPage(o.dataset.open);return;}
+  const t=e.target.closest('[data-toast]');if(t){say(t.dataset.toast);}
+});
+
+/* Films: play when on screen, one sound at a time */
+const vids=[...document.querySelectorAll('video')];
+const hero=document.getElementById('herofilm');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.play().catch(()=>{});}else{en.target.pause();}}),{threshold:.35});vids.forEach(v=>io.observe(v));}
+function soundOn(v){vids.forEach(x=>{x.muted=true;});document.querySelectorAll('.snd').forEach(x=>{x.textContent='Sound off';x.setAttribute('aria-pressed','false');});v.muted=false;v.play().catch(()=>{});const b=v.parentElement.querySelector('.snd');if(b){b.textContent='Sound on';b.setAttribute('aria-pressed','true');}}
+document.querySelectorAll('.snd').forEach(b=>b.addEventListener('click',()=>{const v=b.parentElement.querySelector('video');if(v.muted){soundOn(v);}else{v.muted=true;b.textContent='Sound off';b.setAttribute('aria-pressed','false');}}));
+document.getElementById('playfilm').addEventListener('click',()=>{hero.currentTime=0;soundOn(hero);hero.scrollIntoView({behavior:'smooth',block:'center'});});
+
+document.getElementById('subf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('thanks').textContent='Thank you. Your first Sunday Letter arrives on 13 December.';e.target.reset();});
+if(location.hash&&location.hash.length>1){const id=location.hash.slice(1);if(people.some(p=>p.id===id)||stories.some(s=>s.id===id))openPage(id);}
+}
+</script>
+</body>
+</html>
